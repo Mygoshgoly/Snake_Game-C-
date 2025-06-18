@@ -6,7 +6,7 @@ You must watch the briefing and other supporting videos, and read through the pr
 
 Provide information about your group below:
 
-Group Number: [Provide the group number assigned by the course instructor here]
+Group Number: 2
 
 Team Information
 Member 1 Name: [Insert your full name here in format: Last name, First name]

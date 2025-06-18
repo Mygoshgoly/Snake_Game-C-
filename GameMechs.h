@@ -12,15 +12,17 @@ using namespace std;
 class GameMechs
 {
     private:
+    
+        char board[200][200][8];
         char input;
         bool exitFlag;
         bool loseFlag;
         int score;
+        bool pause;
 
         int boardSizeX;
         int boardSizeY;
 
-        objPos food;
 
     public:
         GameMechs();
@@ -43,6 +45,23 @@ class GameMechs
         void incrementScore();
         
         // More methods should be added here as required
+        void incrementSpecialScore();
+        
+        void togglePauseButton();
+        bool getPauseButtonStatus();
+        void clearBoard(); 
+        void placeBoundaryOnBoard(char c);
+        char (&getBoard())[200][200][8]; 
+        void placeSnakeOnBoard( objPosArrayList player1);
+        void placeFoodOnBoard(objPos foodItem,const char* fruit);
+        
+                
+
+   
+    
+    
+
+
 };
 
 #endif

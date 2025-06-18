@@ -1,5 +1,5 @@
 CC=g++
-CFLAGS=-I. -lm -g
+CFLAGS=-I. -lm -g 
 DEPS = *.h
 OBJ = objPos.o objPosArrayList.o testCases.o
 
