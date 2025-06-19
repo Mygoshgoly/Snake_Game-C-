@@ -86,6 +86,12 @@ void Player::updatePlayerDir()
                     myDir=RIGHT;
                 }
                 break;
+            case '=':
+                mainGameMechsRef->incrementSpeed();
+                break;
+            case '-':
+                mainGameMechsRef->decrementSpeed();
+                break;
     
             default: //default
                 break;
@@ -100,20 +106,19 @@ void Player::movePlayer()
     // Essentially PPA3 Finite State Machine (FSM) logic
     switch (myDir)  //updating snake position and wrapping around the border
     {
-        case LEFT:
+        case LEFT: //warp to right
             if (--snake_segment.pos->x == 0)
-                
             snake_segment.pos->x = mainGameMechsRef->getBoardSizeX() - 2;
             break;
-        case RIGHT:
+        case RIGHT: //wrap to left
             if (++snake_segment.pos->x == mainGameMechsRef->getBoardSizeX() - 1)
                 snake_segment.pos->x = 1;
             break;
-        case UP:
+        case UP:    //waro to bottom
             if (--snake_segment.pos->y == 0)
                 snake_segment.pos->y = mainGameMechsRef->getBoardSizeY() - 2;
             break;
-        case DOWN:
+        case DOWN:  //wrap to top
             if (++snake_segment.pos->y == mainGameMechsRef->getBoardSizeY() - 1)
                 snake_segment.pos->y = 1;
             break;

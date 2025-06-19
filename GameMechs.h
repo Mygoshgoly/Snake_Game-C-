@@ -23,6 +23,9 @@ class GameMechs
         int boardSizeX;
         int boardSizeY;
 
+        double currentDelay;
+        double maxDelay;
+        double minDelay;
 
     public:
         GameMechs();
@@ -54,12 +57,11 @@ class GameMechs
         char (&getBoard())[200][200][8]; 
         void placeSnakeOnBoard( objPosArrayList player1);
         void placeFoodOnBoard(objPos foodItem,const char* fruit);
-        
-                
 
+        void incrementSpeed();
+        void decrementSpeed();
+        double getDelay();
    
-    
-    
 
 
 };

@@ -9,10 +9,10 @@ Provide information about your group below:
 Group Number: 2
 
 Team Information
-Member 1 Name: [Insert your full name here in format: Last name, First name]
-Member 1 MacID: [Insert your macID here]
-Member 1 Student No.: [Insert your numerical 9-digit McMaster student number here]
+Member 1 Name: Dugh, Anika
+Member 1 MacID: dugha
+Member 1 Student No.: 400505400
 
-Member 2 Name: [Insert your full name here in format: Last name, First name]
-Member 2 MacID: [Insert your macID here]
-Member 2 Student No.: [Insert your numerical 9-digit McMaster student number here]
+Member 2 Name: Yang, Angelina
+Member 2 MacID: yanga82
+Member 2 Student No.: 400515773

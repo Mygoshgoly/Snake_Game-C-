@@ -3,7 +3,7 @@
 #include "MacUILib.h"
 #include "objPosArrayList.h"
 
-GameMechs::GameMechs()
+GameMechs::GameMechs() //constuctor
 {
     input=0;
     exitFlag=false;
@@ -14,10 +14,13 @@ GameMechs::GameMechs()
     boardSizeY=10;
     pause = false;
     clearBoard();
+    currentDelay = 300000;
+    maxDelay = 500000;
+    minDelay = 100000;
     
 }
 
-GameMechs::GameMechs(int boardX, int boardY)
+GameMechs::GameMechs(int boardX, int boardY) //special constructor
 {
     input=0;
     exitFlag=false;
@@ -28,6 +31,9 @@ GameMechs::GameMechs(int boardX, int boardY)
     boardSizeY=boardY;
     pause=false;   
     clearBoard();
+    currentDelay = 300000;
+    maxDelay = 500000;
+    minDelay = 100000;
 }
 
 // do you need a destructor?
@@ -48,12 +54,12 @@ bool GameMechs::getLoseFlagStatus() const //getting the lose flag
 
 void GameMechs::setExitTrue() //setting exit true
 {
-    exitFlag=true;
+    exitFlag = true;
 }
 
-void GameMechs::setLoseFlag()
+void GameMechs::setLoseFlag() //setting lose flag true
 {
-    loseFlag=true;
+    loseFlag = true;
 }
 
 char GameMechs::getInput() const //getting input
@@ -93,7 +99,7 @@ void GameMechs::incrementScore()
 
 void GameMechs::incrementSpecialScore()  ///increment score for special food
 {
-    score=score+5;
+    score+=5;
 }
 
 void GameMechs::togglePauseButton()  //toggling the pause button
@@ -157,3 +163,19 @@ void GameMechs::placeFoodOnBoard(objPos foodItem,const char* fruit)  //setting t
 }
 
 // Definitions of more methods should be added here as required
+double GameMechs::getDelay()
+{
+    return currentDelay;
+}
+
+void GameMechs::incrementSpeed()
+{
+    if (getDelay() > minDelay) // if delay>min delay, decrease delay = increase speed
+        currentDelay -= 100000;
+}
+
+void GameMechs::decrementSpeed()
+{
+    if (getDelay() < maxDelay)//if delay<max delay, increase delay = decrease speed
+        currentDelay += 100000;
+}

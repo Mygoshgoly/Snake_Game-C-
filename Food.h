@@ -6,6 +6,7 @@
 
 #include "objPos.h"
 #include "objPosArrayList.h"
+#include "GameMechs.h"
 
 using namespace std;
 
@@ -14,15 +15,13 @@ class Food
     private:
         objPos foodPos;
         objPosArrayList* foodArray ;
-
+        GameMechs* GameMechsRef;
+        
         int number_of_food_items;
 
-        int boardX;
-        int BoardY;
-       
     public:
-        Food();
-        Food(int number_of_food_items, int boardlengthX,int boardlengthY);
+        Food(GameMechs* GMRef);
+        Food(int number_of_food_item, GameMechs* GMRef);
         ~Food();
         void generateFood(objPosArrayList blockOff);
        
